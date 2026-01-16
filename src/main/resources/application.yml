@@ -25,3 +25,13 @@ logging:
 
 server:
   port: 8080
+
+# Actuator endpoints for health checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

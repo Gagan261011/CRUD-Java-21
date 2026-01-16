@@ -70,6 +70,12 @@
             <version>2.3.0</version>
         </dependency>
 
+        <!-- Actuator for Health Checks -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
         <!-- Tools -->
 		<dependency>
 			<groupId>org.projectlombok</groupId>

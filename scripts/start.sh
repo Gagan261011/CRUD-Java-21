@@ -35,10 +35,29 @@ if [ ! -f "$JAR_PATH" ]; then
     exit 1
 fi
 
-nohup java $JAVA_OPTS -jar "$JAR_PATH" > /dev/null 2>&1 &
+# Ensure log directory exists
+mkdir -p "$LOG_PATH"
+
+# Export LOG_PATH for logback to pick up
+export LOG_PATH="$LOG_PATH"
+
+echo "Starting application with LOG_PATH=$LOG_PATH"
+
+nohup java $JAVA_OPTS -DLOG_PATH="$LOG_PATH" -jar "$JAR_PATH" >> "$LOG_PATH/startup.log" 2>&1 &
 
 PID=$!
 echo $PID > "$PID_FILE"
 
-echo -e "${GREEN}Application started with PID $PID${NC}"
-echo "Logs are being written to $LOG_PATH"
+# Wait a moment and check if process started
+sleep 2
+if ps -p $PID > /dev/null; then
+    echo -e "${GREEN}Application started successfully with PID $PID${NC}"
+    echo "Logs are being written to $LOG_PATH"
+    echo "  - Application logs: $LOG_PATH/application.log"
+    echo "  - Error logs: $LOG_PATH/error.log"
+    echo "  - Startup logs: $LOG_PATH/startup.log"
+else
+    echo -e "${RED}Application failed to start. Check $LOG_PATH/startup.log for details.${NC}"
+    rm -f "$PID_FILE"
+    exit 1
+fi
