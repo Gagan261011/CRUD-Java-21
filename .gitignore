@@ -1,0 +1,17 @@
+target/
+logs/
+.idea/
+*.iml
+.DS_Store
+*.class
+.vscode/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform.lock.hcl
+terraform/*.tfvars
+
+# PID files
+*.pid

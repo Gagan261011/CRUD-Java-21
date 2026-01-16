@@ -1,0 +1,212 @@
+{
+	"info": {
+		"_postman_id": "c9c22d21-4f1a-4b2a-9d2a-1234567890ab",
+		"name": "OMS Project 27",
+		"description": "Collection for CRUD Java 21 Application - REST, SOAP, GraphQL",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "REST API",
+			"item": [
+				{
+					"name": "1. Create Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Content-Type", "value": "application/json"}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"phone\": \"+1234567890\",\n    \"address\": \"123 Main St\",\n    \"city\": \"New York\",\n    \"country\": \"USA\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/customers",
+							"host": ["{{base_url}}"],
+							"path": ["api", "customers"]
+						}
+					}
+				},
+				{
+					"name": "3. Update Customer Address",
+					"request": {
+						"method": "PUT",
+						"header": [
+                            {"key": "Content-Type", "value": "application/json"}
+                        ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"address\": \"456 Elm St\",\n    \"city\": \"Boston\",\n    \"country\": \"USA\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/customers/1/address",
+							"host": ["{{base_url}}"],
+							"path": ["api", "customers", "1", "address"]
+						}
+					}
+				},
+				{
+					"name": "4. Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+                            {"key": "Content-Type", "value": "application/json"}
+                        ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Laptop Pro\",\n    \"description\": \"High end laptop\",\n    \"price\": 1200.00,\n    \"stockQuantity\": 50,\n    \"sku\": \"LAP-001\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products"]
+						}
+					}
+				},
+				{
+					"name": "7. Get Order Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", "1"]
+						}
+					}
+				},
+				{
+					"name": "9. Get High Value Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/high-value?minAmount=1000",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", "high-value"],
+							"query": [
+								{"key": "minAmount", "value": "1000"}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "GraphQL API",
+			"item": [
+				{
+                    "name": "2. Get Customer Profile",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"}
+                        ],
+                        "body": {
+                            "mode": "graphql",
+                            "graphql": {
+                                "query": "query {\n  customer(id: 1) {\n    name\n    email\n    orders {\n      id\n      totalAmount\n      status\n    }\n  }\n}",
+                                "variables": {}
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/graphql",
+                            "host": ["{{base_url}}"],
+                            "path": ["graphql"]
+                        }
+                    }
+                },
+                {
+                    "name": "5. Search Products",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                             {"key": "Content-Type", "value": "application/json"}
+                        ],
+                        "body": {
+                            "mode": "graphql",
+                            "graphql": {
+                                "query": "query {\n  searchProducts(name: \"Laptop\") {\n    name\n    price\n    stockQuantity\n  }\n}",
+                                "variables": {}
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/graphql",
+                            "host": ["{{base_url}}"],
+                            "path": ["graphql"]
+                        }
+                    }
+                },
+                {
+                    "name": "10. Bulk Update Prices",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                             {"key": "Content-Type", "value": "application/json"}
+                        ],
+                        "body": {
+                            "mode": "graphql",
+                            "graphql": {
+                                "query": "mutation {\n  bulkUpdatePrice(percentage: 5.0)\n}",
+                                "variables": {}
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/graphql",
+                            "host": ["{{base_url}}"],
+                            "path": ["graphql"]
+                        }
+                    }
+                }
+			]
+		},
+		{
+			"name": "SOAP API",
+			"item": [
+				{
+                    "name": "6. Place Order",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {"key": "Content-Type", "value": "text/xml"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:gen=\"http://example.com/oms/soap/gen\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <gen:placeOrderRequest>\n         <gen:customerId>1</gen:customerId>\n         <gen:items>\n            <gen:productId>1</gen:productId>\n            <gen:quantity>2</gen:quantity>\n         </gen:items>\n      </gen:placeOrderRequest>\n   </soapenv:Body>\n</soapenv:Envelope>"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/ws",
+                            "host": ["{{base_url}}"],
+                            "path": ["ws"]
+                        }
+                    }
+                },
+                {
+                    "name": "8. Update Order Status",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {"key": "Content-Type", "value": "text/xml"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:gen=\"http://example.com/oms/soap/gen\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <gen:updateOrderStatusRequest>\n         <gen:orderId>1</gen:orderId>\n         <gen:status>SHIPPED</gen:status>\n      </gen:updateOrderStatusRequest>\n   </soapenv:Body>\n</soapenv:Envelope>"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/ws",
+                            "host": ["{{base_url}}"],
+                            "path": ["ws"]
+                        }
+                    }
+                }
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}

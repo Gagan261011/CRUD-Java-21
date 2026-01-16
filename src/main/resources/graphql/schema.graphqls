@@ -1,0 +1,35 @@
+type Query {
+    customer(id: ID!): Customer
+    searchProducts(name: String): [Product]
+}
+
+type Mutation {
+    bulkUpdatePrice(percentage: Float!): Int
+}
+
+type Customer {
+    id: ID
+    name: String
+    email: String
+    phone: String
+    address: String
+    city: String
+    country: String
+    orders: [Order]
+}
+
+type Product {
+    id: ID
+    name: String
+    description: String
+    price: Float
+    stockQuantity: Int
+    sku: String
+}
+
+type Order {
+    id: ID
+    status: String
+    totalAmount: Float
+    orderDate: String
+}
